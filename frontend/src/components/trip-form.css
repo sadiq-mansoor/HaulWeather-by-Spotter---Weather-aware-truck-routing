@@ -1,0 +1,344 @@
+﻿.sidebar.trip-panel {
+  --trip-ink: #132c49;
+  --trip-muted: #546574;
+  --trip-line: #ccd4dc;
+  container: trip-panel / inline-size;
+  min-width: 0;
+  padding: clamp(20px, 2vw, 32px);
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--trip-ink);
+}
+
+.trip-panel h1 {
+  margin: 0 0 22px;
+  font-family: var(--heading, inherit);
+  font-weight: 590;
+  font-size: clamp(26px, 2.1vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.046em;
+}
+
+.trip-panel .trip-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.trip-stops {
+  border: 1px solid var(--trip-line);
+  border-radius: 7px;
+}
+
+.trip-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+}
+
+.trip-stop + .trip-stop {
+  border-top: 1px solid var(--trip-line);
+}
+
+.trip-stop::before {
+  content: "";
+  position: absolute;
+  left: 24.5px;
+  top: 50%;
+  bottom: -1px;
+  width: 1px;
+  background: var(--trip-line);
+}
+
+.trip-stop:last-child::before {
+  top: 0;
+  bottom: 50%;
+}
+
+.trip-stop:focus-within {
+  outline: 2px solid var(--trip-ink);
+  outline-offset: -1px;
+  z-index: 1;
+}
+
+.trip-stop:first-child {
+  border-radius: 6px 6px 0 0;
+}
+
+.trip-stop:last-child {
+  border-radius: 0 0 6px 6px;
+}
+
+.trip-stop-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--trip-ink);
+  background: #fff;
+  color: var(--trip-ink);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+.trip-stop:last-child .trip-stop-marker {
+  background: var(--trip-ink);
+  color: #fff;
+}
+
+.trip-stop-entry {
+  min-width: 0;
+}
+
+.trip-stop-entry label {
+  display: block;
+  margin: 0 0 2px;
+  color: var(--trip-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.trip-stop-entry input,
+.trip-stop-entry select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--trip-ink);
+  font: inherit;
+  font-size: 15px;
+}
+
+.trip-stop-entry input:focus {
+  outline: 0;
+}
+
+.trip-stop-entry input::placeholder {
+  color: var(--trip-muted);
+}
+
+.trip-stop-entry select {
+  margin: 6px 0 0;
+  height: 36px;
+  font-size: 14px;
+}
+
+.trip-location-tools,
+.trip-examples,
+.trip-setting-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.trip-location-tools {
+  margin-top: 4px;
+}
+
+.trip-panel .trip-link {
+  min-height: 30px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--trip-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.trip-panel .trip-link:hover {
+  color: var(--trip-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.trip-settings {
+  display: grid;
+  gap: 18px;
+  margin: 14px 0 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--trip-line);
+}
+
+.trip-setting {
+  min-width: 0;
+}
+
+.trip-setting:last-child {
+  grid-column: 1 / -1;
+}
+
+@container trip-panel (min-width: 360px) {
+  .trip-settings {
+    grid-template-columns: minmax(220px, 1.7fr) minmax(110px, 1fr);
+    column-gap: 16px;
+  }
+}
+
+.trip-setting-label {
+  margin: 0 0 7px;
+  color: var(--trip-ink);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.trip-setting-label span,
+.trip-hint {
+  color: var(--trip-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+.trip-hint {
+  margin: 5px 0 0;
+}
+
+.trip-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 41px;
+  padding: 0 11px;
+  background: #fff;
+  color-scheme: light;
+  border: 1px solid var(--trip-line);
+  border-radius: 5px;
+  color: var(--trip-ink);
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-input:focus-visible,
+.trip-stop-entry select:focus-visible {
+  outline: 2px solid var(--trip-ink);
+  outline-offset: 1px;
+}
+
+.trip-weight {
+  position: relative;
+}
+
+.trip-weight input {
+  padding-right: 42px;
+  appearance: textfield;
+}
+
+.trip-weight input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.trip-weight span {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: var(--trip-muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.trip-spacing {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--trip-line);
+  border-radius: 5px;
+}
+
+.trip-spacing button {
+  position: relative;
+  min-width: 0;
+  min-height: 37px;
+  padding: 5px 0;
+  border: 0;
+  border-right: 1px solid var(--trip-line);
+  background: transparent;
+  color: var(--trip-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-spacing button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.trip-spacing button:last-child {
+  border-right: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.trip-spacing button[aria-pressed="true"] {
+  background: #e7edf2;
+  color: var(--trip-ink);
+  font-weight: 650;
+  box-shadow: inset 0 -2px var(--trip-ink);
+}
+
+.trip-spacing button:hover:not([aria-pressed="true"]) {
+  background: #f4f6f8;
+}
+
+.trip-panel .trip-submit {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--trip-ink);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.trip-panel .trip-submit:hover:not(:disabled) {
+  background: #214362;
+}
+
+.trip-examples {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 0;
+  margin-top: 7px;
+}
+
+@media (max-width: 700px) {
+  .sidebar.trip-panel {
+    padding: 20px;
+  }
+
+  .trip-stop-entry input,
+  .trip-stop-entry select,
+  .trip-input {
+    font-size: 16px;
+  }
+}
+
+@media print {
+  .sidebar.trip-panel {
+    display: none;
+  }
+}

@@ -1,0 +1,301 @@
+.route-ledger {
+  --ledger-ink: #172d46;
+  --ledger-secondary: #53677a;
+  --ledger-line: #dbe1e6;
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--ledger-ink);
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-options {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--ledger-line);
+}
+.route-options > li {
+  position: relative;
+  padding: 15px 14px;
+  border-bottom: 1px solid var(--ledger-line);
+}
+.route-options > li:hover {
+  background: #f7f9fb;
+}
+.route-options > li.selected-option {
+  background: #f2f5f8;
+  box-shadow: inset 2px 0 var(--ledger-ink);
+}
+.option-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.route-options .route-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ledger-ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.route-options .route-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.route-options > li:has(.route-card:focus-visible) {
+  outline: 2px solid var(--ledger-ink);
+  outline-offset: -2px;
+}
+.route-options .route-card:focus-visible {
+  outline: 0;
+}
+.route-options .route-status {
+  color: var(--ledger-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 550;
+}
+.route-options .route-status.no-travel {
+  color: #76396e;
+}
+.option-duration {
+  margin-left: auto;
+  color: var(--ledger-ink);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.option-meta,
+.exposure-values {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: var(--ledger-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.option-meta {
+  margin-top: 2px;
+}
+.option-meta > span + span::before,
+.exposure-values > span + span::before {
+  content: "?";
+  margin-inline: 5px;
+}
+.exposure-profile {
+  margin-top: 11px;
+}
+.exposure-track {
+  display: flex;
+  gap: 1px;
+  height: 4px;
+  overflow: hidden;
+  background: white;
+}
+.exposure-track span {
+  flex-basis: 0;
+}
+.exposure-values {
+  margin-top: 5px;
+}
+.option-reason {
+  margin: 5px 0 0;
+  color: var(--ledger-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.checkpoint-report {
+  margin-top: 12px;
+  color: var(--ledger-ink);
+}
+.report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.report-toolbar h3 {
+  margin: 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.checkpoint-report .report-link {
+  border: 0;
+  border-radius: 0;
+  padding: 6px 0;
+  background: transparent;
+  color: var(--ledger-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  text-decoration-color: #a3afbb;
+}
+.checkpoint-report .report-link:hover {
+  text-decoration-color: currentColor;
+}
+.checkpoint-report .detail-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 42px;
+  margin: 14px 0;
+  padding: 0;
+}
+.checkpoint-report .detail-metrics dt {
+  color: var(--ledger-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.checkpoint-report .detail-metrics dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0 0;
+  color: var(--ledger-ink);
+  font-size: 15px;
+  font-weight: 550;
+}
+.reading-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.reading-risk i,
+.checkpoint-report dd i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.checkpoint-report .report-disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0;
+  color: var(--ledger-ink);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.report-disclosure::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  margin-right: 4px;
+}
+.report-disclosure[aria-expanded="true"]::before {
+  transform: rotate(135deg);
+}
+.reading-count {
+  color: var(--ledger-secondary);
+  font-size: 12px;
+  font-weight: 450;
+}
+.report-note {
+  font-size: 13px;
+  color: var(--ledger-secondary);
+}
+
+.checkpoint-readings {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+.checkpoint-report .screen-hidden {
+  display: none;
+}
+.checkpoint-readings table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 13px;
+}
+.checkpoint-readings caption {
+  padding: 10px 0;
+  color: var(--ledger-secondary);
+  font-size: 12px;
+  text-align: left;
+}
+.checkpoint-readings :is(th, td) {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--ledger-line);
+}
+.checkpoint-readings th {
+  font-weight: 600;
+  background: #f5f7f9;
+}
+.checkpoint-readings th span {
+  color: var(--ledger-secondary);
+  font-weight: 400;
+}
+.checkpoint-readings td:last-child {
+  min-width: 14em;
+  white-space: normal;
+}
+
+@container (max-width: 375px) {
+  .route-options > li {
+    padding: 13px 10px;
+  }
+  .option-heading {
+    gap: 6px;
+  }
+  .checkpoint-report .detail-metrics {
+    gap: 12px 20px;
+  }
+}
+@media print {
+  .route-ledger {
+    container-type: normal;
+  }
+  .route-ledger .report-link {
+    display: none;
+  }
+  .checkpoint-report .detail-metrics {
+    display: flex;
+  }
+  .checkpoint-report .checkpoint-readings.screen-hidden {
+    display: block;
+  }
+  .report-disclosure::before {
+    display: none;
+  }
+  .checkpoint-readings {
+    overflow: visible;
+  }
+  .checkpoint-readings table {
+    font-size: 9pt;
+    white-space: normal;
+  }
+  .checkpoint-readings :is(td, th) {
+    padding: 4px;
+  }
+  .checkpoint-readings td:last-child {
+    min-width: 0;
+  }
+  .route-options > li,
+  .checkpoint-readings tr {
+    break-inside: avoid;
+  }
+}

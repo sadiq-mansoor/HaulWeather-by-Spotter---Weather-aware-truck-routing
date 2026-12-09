@@ -1,0 +1,30 @@
+{
+  "name": "haulweather",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "format": "prettier --write src tests scripts *.js index.html package.json",
+    "format:check": "prettier --check src tests scripts *.js index.html package.json",
+    "screenshots": "node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "leaflet": "1.9.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "prettier": "3.10.2",
+    "vite": "7.3.8"
+  }
+}

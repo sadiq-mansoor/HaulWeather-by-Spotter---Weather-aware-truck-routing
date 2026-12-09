@@ -1,0 +1,66 @@
+name: Checks
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    env:
+      SECRET_KEY: ephemeral-ci-key
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check trip manage.py
+      - run: ruff format --check trip manage.py
+      - run: python -m pytest -q
+        env:
+          SECRET_KEY: ci-only-ephemeral-key
+          ALLOWED_HOSTS: localhost,127.0.0.1
+      - run: python manage.py check
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run format:check
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm test
+        working-directory: frontend
+        env:
+          PYTHON: python
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure-evidence
+          path: |
+            frontend/test-results/
+            frontend/playwright-report/
+          retention-days: 7
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t haulweather .
+      - run: docker run -d --name haulweather -p 8000:8000 -e SECRET_KEY=ci-container-key haulweather
+      - name: Verify container serves the application
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl --fail http://127.0.0.1:8000/api/health/; then break; fi
+            sleep 2
+          done
+          curl --fail http://127.0.0.1:8000/api/health/
+          curl --fail http://127.0.0.1:8000/ | grep -q HaulWeather
+      - run: docker logs haulweather
+        if: failure()

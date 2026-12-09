@@ -1,0 +1,26 @@
+[project]
+name = "haulweather"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "Django==5.2.20",
+    "djangorestframework==3.18.3",
+    "requests==2.34.2",
+    "tzfpy==2.1.2",
+    "whitenoise==6.12.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "trip.testing"
+python_files = ["tests.py", "test_*.py"]
+testpaths = ["tests", "trip"]
+
+[tool.vercel.scripts]
+build = "python scripts/vercel_build.py"

@@ -1,0 +1,23 @@
+{
+  "name": "HaulWeather",
+  "short_name": "HaulWeather",
+  "description": "Weather-aware truck trip planning",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#152a43",
+  "theme_color": "#152a43",
+  "icons": [
+    {
+      "src": "icon-64.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
